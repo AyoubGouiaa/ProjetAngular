@@ -8,7 +8,7 @@
 
 
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Produit } from '../modele/produit';
 import { ProduitService } from '../services/produit-service';
 
@@ -22,7 +22,7 @@ import { ProduitService } from '../services/produit-service';
 
 )
 
-export class ListProduit {
+export class ListProduit implements OnInit {
    produits! : Produit[]
 
   constructor(private ps:ProduitService) {
@@ -47,8 +47,16 @@ export class ListProduit {
         dateCreation: new Date('2026-03-01')
       }
     ];*/
-    this.produits=this.ps.getAllProduct();
+    
   
+  }
+  ngOnInit(): void {
+    this.ps.getAllProduct().subscribe(data => {
+      //this.produits = data
+      console.log(data)
+    }
+    ) ; // .subscribe() ou .pipe() !!!!!!! 
+
   }
 
   

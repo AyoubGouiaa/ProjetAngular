@@ -11,7 +11,7 @@
       </thead>
       <tbody>
         <tr *ngFor="let p of produits">
-          <td>{{p.idProduit}}</td>
+          <td>{{p.id}}</td>
           <td>{{p.nomProduit}}</td>
           <td>{{p.prixProduit | currency:'EUR'}}</td> <!-- Optionnel : formate le prix -->
           <td>{{p.dateCreation | date:'dd/MM/yyyy'}}</td> <!-- Optionnel : formate la date -->

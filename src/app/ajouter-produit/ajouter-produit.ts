@@ -16,7 +16,7 @@ export class AjouterProduit {
   }
   
   addProduit(){
-    this.ps.addProduct(this.newProduit);
+    //this.ps.addProduct(this.newProduit);
     this.route.navigate(["/prod"])
   }
 
