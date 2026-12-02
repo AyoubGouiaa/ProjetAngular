@@ -1,12 +1,14 @@
-import { Service } from '@angular/core';
+import { Injectable, Service } from '@angular/core';
 import { Produit } from '../modele/produit';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-@Service()
+@Injectable({
+  providedIn: 'root'
+})
 export class ProduitService {
 
-    apiUrl: string = "http://localhost:3000/produits"
+    apiUrl: string = "http://localhost:3000/produits/"
     produits! : Produit[]
     
       constructor(private http:HttpClient) {
